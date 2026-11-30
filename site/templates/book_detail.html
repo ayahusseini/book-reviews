@@ -17,7 +17,7 @@
     <p><strong>Published:</strong> {{ book.book_publication_year or 'Unknown' }}</p>
     <p><strong>Pages:</strong> {{ book.book_page_count or 'Unknown' }}</p>
     {% if book.book_rating %}
-      <p><strong>Avg. Rating:</strong> {{ star_rating(book.book_rating, uid=book.book_id) }}</p>
+      <p><strong>Rating:</strong> {{ star_rating(book.book_rating, uid=book.book_id) }}</p>
     {% endif %}
   </div>
 
