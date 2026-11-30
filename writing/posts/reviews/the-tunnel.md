@@ -2,7 +2,7 @@
 title: "A Great Quick Read"
 author: Aya
 type: review
-book_key: el-túnel_ernesto_sabato
+book_key: el_tunel_ernesto_sabato
 slug: el-túnel
 date: 2026-11-01
 ---
@@ -75,9 +75,13 @@ Everything builds to the titular image. Before killing María, Castel gives a pa
 ```ad-quote
 And it was as if the two of us had been living in parallel passageways or tunnels, never knowing that we were moving side by side, like souls in like times, finally to meet at the end of those passageways before a scene I had painted as a kind of key meant for her alone, as a kind of secret sign that I was there ahead of her and that the passageways finally had joined and the hour of our meeting had come.
 
+
+
 The hour of our meeting had come! As if the passages had ever joined; as if we had ever really communicated. What a stupid illusion that had been! No, the passageways were still parallel, as they had always been, only now the wall separating them was like a glass wall, and I could see María, a silent and untouchable figure ... No, even that wall was not always glass; at times it again became black stone, and then I did not know what was happening on the other side, what had become of her in those unfathomable intervals; what strange events might be taking place. I was even convinced that during those moments her face changed, that her lips curled with scorn and she was perhaps laughing with some other man and that the whole story of the passageways was my own ridiculous invention, *and after all there was only one tunnel, dark and solitary: mine, the tunnel in which I had spent my childhood, my youth, my entire life.* And in one of those transparent sections of the stone wall I had seen this girl and naively believed that she was moving in a tunnel parallel to mine, when in fact she belonged to the wide world, the unbounded world of those who did not live in tunnels;
 ```
 
 # Review
 
-I really loved this book. It wasn't cheap - there wasn't a clear moral message behind it. It was just a study in Castel. We are never asked to like or forgive him, only to undertake the terrifying task of trying to understand him. 
+I really loved this book. 
+
+It wasn't cheap - there wasn't a clear moral message behind it. It was just a study in Castel. We are never asked to like or forgive him, only to undertake the terrifying task of trying to understand him. 

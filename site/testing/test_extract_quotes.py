@@ -3,8 +3,10 @@
 from builder.extract_quotes import (
     ExtractedQuote,
     extract_ad_quotes,
+    preserve_newlines_as_hard_breaks,
     replace_ad_quotes_with_blockquotes,
 )
+from builder.markdown import render_markdown_to_safe_html
 
 
 class TestExtractAdQuotes:
@@ -55,6 +57,35 @@ class TestReplaceAdQuotesWithBlockquotes:
         assert "> Line one." in result
         assert "> Line two." in result
 
+    def test_consecutive_lines_get_markdown_hard_breaks(self):
+        body = "```ad-quote\nLine one.\nLine two.\n```"
+        result = replace_ad_quotes_with_blockquotes(body)
+        assert result.splitlines()[0] == "> Line one.  "
+        assert result.splitlines()[1] == "> Line two."
+
+    def test_blank_line_becomes_blockquote_paragraph_break(self):
+        body = "```ad-quote\nFirst para.\n\nSecond para.\n```"
+        result = replace_ad_quotes_with_blockquotes(body)
+        assert result == "> First para.\n>\n> Second para."
+
+    def test_rendered_consecutive_lines_include_br(self):
+        body = "```ad-quote\nLine one.\nLine two.\n```"
+        html = render_markdown_to_safe_html(
+            replace_ad_quotes_with_blockquotes(body)
+        )
+        assert "<br>" in html or "<br/>" in html or "<br />" in html
+        assert html.count("<p>") == 1
+
+    def test_rendered_blank_line_makes_separate_paragraphs(self):
+        body = "```ad-quote\nFirst para.\n\nSecond para.\n```"
+        html = render_markdown_to_safe_html(
+            replace_ad_quotes_with_blockquotes(body)
+        )
+        assert html.count("<p>") == 2
+        assert (
+            "<br>" not in html and "<br/>" not in html and "<br />" not in html
+        )
+
     def test_text_outside_blocks_preserved(self):
         body = "Before.\n```ad-quote\nExtractedQuote.\n```\nAfter."
         result = replace_ad_quotes_with_blockquotes(body)
@@ -64,6 +95,23 @@ class TestReplaceAdQuotesWithBlockquotes:
     def test_no_blocks_returns_body_unchanged(self):
         text = "No ad-quote blocks here."
         assert replace_ad_quotes_with_blockquotes(text) == text
+
+
+class TestPreserveNewlinesAsHardBreaks:
+    def test_single_newlines_become_hard_breaks(self):
+        assert (
+            preserve_newlines_as_hard_breaks("Line one.\nLine two.")
+            == "Line one.  \nLine two."
+        )
+
+    def test_blank_lines_become_paragraph_breaks(self):
+        assert (
+            preserve_newlines_as_hard_breaks("First.\n\nSecond.")
+            == "First.\n\nSecond."
+        )
+
+    def test_strips_outer_whitespace(self):
+        assert preserve_newlines_as_hard_breaks("\n  Hello.  \n") == "Hello."
 
 
 class TestQuoteSlug:

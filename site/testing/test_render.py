@@ -137,6 +137,23 @@ class TestCollectQuotes:
         assert quotes[0]["book_url"] == "/books/orbital/"
         assert "striking line" in quotes[0]["quote_html"]
 
+    def test_multiline_quote_preserves_line_breaks_in_html(self):
+        from builder.extract_quotes import ExtractedQuote
+
+        book = make_book(
+            book_id="orbital",
+            book_title="Orbital",
+            quotes=[
+                ExtractedQuote(quote_text="Line one.\nLine two.\n\nNext para.")
+            ],
+        )
+
+        quotes = collect_quotes([book])
+        html = quotes[0]["quote_html"]
+
+        assert "<br>" in html or "<br/>" in html or "<br />" in html
+        assert html.count("<p>") == 2
+
 
 class TestWritePage:
     def test_writes_index_html_under_url_path(self, tmp_path):

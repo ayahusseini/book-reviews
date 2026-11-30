@@ -38,14 +38,31 @@ def extract_ad_quotes(body: str) -> list[ExtractedQuote]:
     ]
 
 
+def preserve_newlines_as_hard_breaks(text: str) -> str:
+    """Turn single newlines into Markdown hard breaks; keep blank lines.
+
+    Markdown collapses single newlines inside a paragraph to soft breaks
+    (which browsers then collapse to spaces). Two trailing spaces make a
+    hard ``<br>``. Blank lines still become separate paragraphs.
+    """
+    paragraphs = re.split(r"\n\s*\n+", text.strip())
+    return "\n\n".join("  \n".join(p.splitlines()) for p in paragraphs)
+
+
+def _prefix_blockquote_line(line: str) -> str:
+    """Prefix one line of Markdown with blockquote ``>`` syntax."""
+    return f"> {line}" if line else ">"
+
+
 def re_match_to_blockquote(m: re.Match) -> str:
     """
     Prefix all lines in a re.Match object with '>' such that it
     is treated as a blockquote
     """
-    text = m.group(1).strip()
-    quoted = "\n".join(f"> {line}" for line in text.splitlines())
-    return quoted
+    text = preserve_newlines_as_hard_breaks(m.group(1))
+    return "\n".join(
+        _prefix_blockquote_line(line) for line in text.splitlines()
+    )
 
 
 def replace_ad_quotes_with_blockquotes(body: str) -> str:

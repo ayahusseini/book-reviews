@@ -9,6 +9,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from builder.content import Book, Poem
+from builder.extract_quotes import preserve_newlines_as_hard_breaks
 from builder.markdown import render_markdown_to_safe_html
 
 NEW_POST_DAYS = 30
@@ -27,7 +28,7 @@ def collect_quotes(books: list[Book]) -> list[dict]:
             quotes.append(
                 {
                     "quote_html": render_markdown_to_safe_html(
-                        quote.quote_text
+                        preserve_newlines_as_hard_breaks(quote.quote_text)
                     ),
                     "book_title": book.book_title,
                     "book_url": f"/books/{book.book_id}/",

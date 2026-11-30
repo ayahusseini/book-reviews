@@ -595,6 +595,10 @@ blockquote p {
     border-radius: 0;
 }
 
+blockquote p + p {
+    margin-top: 1.5em;
+}
+
 
 .quote-text,
 .quote-text p {
