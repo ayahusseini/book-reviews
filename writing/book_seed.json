@@ -1,5 +1,35 @@
 [
   {
+    "title": "Rebecca",
+    "authors": [
+      "Daphne du Maurier"
+    ],
+    "publication_year": 1938,
+    "page_count": 428,
+    "description": "A young woman marries a rich old man, and is haunted by memories of his late first wife.",
+    "tags": [
+      "fiction",
+      "gothic"
+    ],
+    "rating": 2.5,
+    "date_read": "2026-11-27"
+  },
+  {
+    "title": "Persuasion",
+    "authors": [
+      "Jane Austen"
+    ],
+    "publication_year": 1817,
+    "page_count": 210,
+    "description": "Anne Elliot is reaching her sell-by date.",
+    "tags": [
+      "fiction", 
+      "romance"
+    ],
+    "rating": 4,
+    "date_read": "2026-11-23"
+  },
+  {
     "title": "Hamnet",
     "authors": [
       "Maggie O'Farrell"
