@@ -1,4 +1,18 @@
 [
+    {
+    "title": "Mrs Dalloway",
+    "authors": [
+      "Virginia Woolf"
+    ],
+    "publication_year": 1925,
+    "page_count": 224,
+    "description": "Follows a day in the life of Mrs Dalloway as she prepares for a party.",
+    "tags": [
+      "fiction"
+    ],
+    "rating": 5,
+    "date_read": "2026-12-07"
+  },
   {
     "title": "Rebecca",
     "authors": [

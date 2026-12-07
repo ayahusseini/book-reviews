@@ -12,13 +12,13 @@ date: 2026-11-01
 I have always despised the beach in summer, soccer games, the races, demonstrations.
 ```
 
-Juan Pablo Castel has killed María Iribarne, and he is writing his justification. It isn't a plea for forgiveness or an insistence on his innocence. From the get-go, he isn't writing to *argue*; he outlines the plot for us early on (*I am a painter and I have killed a woman out of jealousy.*). In fact, he doesn't seem to care whether we think him right or wrong. He is open about his own wretchedness:
+Juan Pablo Castel has killed María Iribarne, and he is writing his justification. It isn't a plea for forgiveness or an insistence on his innocence. From the get-go, he isn't writing to *argue*; he outlines the plot for us early on (*I am a painter and I have killed a woman out of jealousy*). In fact, he doesn't seem to care whether we think him right or wrong. He is open about his own wretchedness:
 
 ```ad-quote
 There are times when a person feels he is a superman, until he realizes that he, too, is low, and vile, and treacherous.
 ```
 
-He sees this darkness in himself, and feels himself isolated from the rest of society. This sense of isolation recurrs. The question *"do you understand?"* and its variants are patterned across the book. The whole confession becomes an extreme clawing at something he can never have, miming his relationship with María.
+He sees this darkness in himself, and feels himself isolated from the rest of society. This sense of isolation recurs. The question *"do you understand?"* and its variants are patterned across the book. The whole confession becomes an extreme clawing at something he can never have, mimicking his relationship with María.
 
 ```ad-quote
 I could speak until I dropped, yelling at the top of my lungs before an assembly of a hundred thousand Russians: not one would understand me. Do you see what I am saying?
@@ -30,7 +30,7 @@ He is a hypocrite: he also gets repulsed (literally, physically) by displays of 
 I do not mind telling you that there have been times after I observed a particular character trait that I could not eat for a day, or paint for a week.
 ```
 
-These conflicting attitutes - yearning to be with someone yet expressing repugnance at society - push and pull at each other throughout the novel. This moves along with his love and hatred of María. At times, his solitude is a power pose:
+These conflicting attitudes - yearning to be with someone yet expressing repugnance at society - push and pull at each other throughout the novel. This moves along with his love and hatred of María. At times, his solitude is a power pose:
 
 ```ad-quote
 I do not fear solitude; it is almost Olympian.
@@ -40,11 +40,11 @@ And yet he is reaching out to us. He is writing to the reader for understanding,
 
 # The plot
 
-The actual story of follows this outline: 
+The actual story follows this outline: 
 
 Castel and María meet at one of his exhibitions. She is the only person to notice a small detail in the corner of his painting, and he begins to fantasise about her, then to stalk her. To our surprise, once he accosts her in the street, she returns his attention and says she feels a connection with him.
 
-I'll shove in the "unreliable narrator" question here. It's never clear how *much* he lies to us. At times he is completely lucid: bland and Wikipedia-like. At other points, the narrative slips into a dreamlike haze. Some of his scenes with María read like a fairy tale. But he's plain about how objectively horrible he is to her. I was constantly thinking *"why would he lie about this but not that?"*
+I'll shove in the "unreliable narrator" question here. It's never clear how *much* he lies to us. At times he is completely lucid: bland and Wikipedia-like. At other points, the narrative slips into a dreamlike haze. Some of his scenes with María read like a fairy tale. But he's plain about how objectively horrible he is to her. I was constantly thinking, *"Why would he lie about this but not that?"*
 
 María is never a full character. We learn very little about her, and she functions mostly as a surface for Castel to project onto. He believes they are alike, and so he doesn't actually bother to listen to her. Like Sonoko in *Confessions of a Mask*, María is just someone to explore himself through. 
 
@@ -84,4 +84,4 @@ The hour of our meeting had come! As if the passages had ever joined; as if we h
 
 I really loved this book. 
 
-It wasn't cheap - there wasn't a clear moral message behind it. It was just a study in Castel. We are never asked to like or forgive him, only to undertake the terrifying task of trying to understand him. 
+It wasn't cheap - there wasn't a redundant moral message behind it. It was just a study in Castel. We are never asked to like or forgive him, only to undertake the terrifying task of trying to understand him. 
