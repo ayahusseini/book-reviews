@@ -10,11 +10,11 @@ date: 2026-12-07
 Mrs Dalloway said she would buy the flowers herself.
 ```
 
+This quiet book has so much to say; any review would be thinning. I can only recommend. 
+
 ```ad-quote
 What is this terror? what is this ecstasy? he thought to himself. What is it that fills me with this extraordinary excitement?
 It is Clarissa, he said.
 
 For there she was.
 ```
-
-This quiet book has so much to say; any review would be thinning. I can only recommend. 
