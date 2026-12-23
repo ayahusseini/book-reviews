@@ -8,16 +8,29 @@
 
 let cachedQuotes = null;
 
-function updateQuoteWidgets(quoteHtml, sourceHtml) {
+function updateQuoteWidgets(quoteHtml, source) {
     const desktopBody = document.getElementById('quote-content');
     const desktopSource = document.getElementById('quote-source');
     if (desktopBody) desktopBody.innerHTML = quoteHtml;
-    if (desktopSource) desktopSource.innerHTML = sourceHtml;
+    if (desktopSource) {
+        desktopSource.replaceChildren('— ', createBookLink(source.title, source.url));
+    }
 
     const mobileBody = document.getElementById('quote-content-mobile');
     const mobileSource = document.getElementById('quote-source-mobile');
     if (mobileBody) mobileBody.innerHTML = quoteHtml;
-    if (mobileSource) mobileSource.innerHTML = sourceHtml;
+    if (mobileSource) {
+        mobileSource.replaceChildren('— ', createBookLink(source.title, source.url));
+    }
+}
+
+function createBookLink(bookTitle, bookUrl) {
+    const link = document.createElement('a');
+    link.href = typeof bookUrl === 'string' && bookUrl.startsWith('/books/')
+        ? bookUrl
+        : '/books/';
+    link.textContent = bookTitle;
+    return link;
 }
 
 function pickRandomQuote(quotes) {
@@ -28,8 +41,10 @@ function pickRandomQuote(quotes) {
 function showRandomQuote(quotes) {
     const quote = pickRandomQuote(quotes);
     if (!quote) return;
-    const sourceHtml = `— <a href="${quote.book_url}">${quote.book_title}</a>`;
-    updateQuoteWidgets(quote.quote_html, sourceHtml);
+    updateQuoteWidgets(quote.quote_html, {
+        title: quote.book_title,
+        url: quote.book_url,
+    });
 }
 
 function loadQuotes() {
