@@ -56,13 +56,13 @@ def _prefix_blockquote_line(line: str) -> str:
 
 def re_match_to_blockquote(m: re.Match) -> str:
     """
-    Prefix all lines in a re.Match object with '>' such that it
-    is treated as a blockquote
+    Replace an ad-quote block with an isolated Markdown blockquote.
     """
     text = preserve_newlines_as_hard_breaks(m.group(1))
-    return "\n".join(
+    blockquote = "\n".join(
         _prefix_blockquote_line(line) for line in text.splitlines()
     )
+    return f"\n\n{blockquote}\n\n<!-- ad-quote boundary -->\n\n"
 
 
 def replace_ad_quotes_with_blockquotes(body: str) -> str:

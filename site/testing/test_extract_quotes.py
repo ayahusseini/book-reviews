@@ -60,13 +60,12 @@ class TestReplaceAdQuotesWithBlockquotes:
     def test_consecutive_lines_get_markdown_hard_breaks(self):
         body = "```ad-quote\nLine one.\nLine two.\n```"
         result = replace_ad_quotes_with_blockquotes(body)
-        assert result.splitlines()[0] == "> Line one.  "
-        assert result.splitlines()[1] == "> Line two."
+        assert "> Line one.  \n> Line two." in result
 
     def test_blank_line_becomes_blockquote_paragraph_break(self):
         body = "```ad-quote\nFirst para.\n\nSecond para.\n```"
         result = replace_ad_quotes_with_blockquotes(body)
-        assert result == "> First para.\n>\n> Second para."
+        assert "> First para.\n>\n> Second para." in result
 
     def test_rendered_consecutive_lines_include_br(self):
         body = "```ad-quote\nLine one.\nLine two.\n```"
@@ -85,6 +84,20 @@ class TestReplaceAdQuotesWithBlockquotes:
         assert (
             "<br>" not in html and "<br/>" not in html and "<br />" not in html
         )
+
+    def test_quote_blocks_are_separate_from_following_prose_and_quotes(self):
+        body = (
+            "```ad-quote\nFirst quote.\n```\n\n"
+            "```ad-quote\nSecond quote.\n```\n"
+            "Prose between quotes:\n"
+            "```ad-quote\nThird quote.\n```"
+        )
+        html = render_markdown_to_safe_html(
+            replace_ad_quotes_with_blockquotes(body)
+        )
+
+        assert html.count("<blockquote>") == 3
+        assert "<p>Prose between quotes:</p>" in html
 
     def test_text_outside_blocks_preserved(self):
         body = "Before.\n```ad-quote\nExtractedQuote.\n```\nAfter."

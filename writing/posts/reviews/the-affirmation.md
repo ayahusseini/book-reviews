@@ -8,7 +8,7 @@ date: 2026-01-30
 ---
 
 ```ad-quote
-I had imagined myself into existence. I wrote because of an inner need,and that need was to create a clearer vision of myself, and in writing I became what I wrote.
+I had imagined myself into existence. I wrote because of an inner need, and that need was to create a clearer vision of myself, and in writing I became what I wrote.
 ```
 
 **Light Spoilers ahead!**
