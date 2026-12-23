@@ -1,5 +1,50 @@
 [
     {
+    "title": "Pride and Prejudice",
+    "authors": [
+      "Jane Austen"
+    ],
+    "publication_year": 1813,
+    "page_count": 300,
+    "description": "The Bennets &c.",
+    "tags": [
+      "fiction",
+      "romance"    
+    ],
+    "rating": 4.5,
+    "date_read": "2026-12-22"
+    },
+    {
+    "title": "Silas Marner",
+    "authors": [
+      "George Eliot"
+    ],
+    "publication_year": 1861,
+    "page_count": 210,
+    "description": "Outcast from a Calvinist congregation, Silas Marner pursues fulfilment by other means.",
+    "tags": [
+      "fiction",
+      "rural"
+    ],
+    "rating": 5,
+    "date_read": "2026-12-17"
+    },
+    {
+    "title": "The Outsiders",
+    "authors": [
+      "S. E. Hinton"
+    ],
+    "publication_year": 1967,
+    "page_count": 192,
+    "description": "'Poor people aren't evil.'",
+    "tags": [
+      "fiction",
+      "bildungsroman"
+    ],
+    "rating": 0.5,
+    "date_read": "2026-12-11"
+    },
+    {
     "title": "Mrs Dalloway",
     "authors": [
       "Virginia Woolf"
@@ -25,7 +70,7 @@
       "fiction",
       "gothic"
     ],
-    "rating": 2.5,
+    "rating": 3.5,
     "date_read": "2026-11-27"
   },
   {
