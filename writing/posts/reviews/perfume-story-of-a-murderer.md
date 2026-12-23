@@ -15,7 +15,7 @@ Odors have a power of persuasion stronger than that of words, appearances, emoti
 
 *Perfume* is a historical fantasy novel that explores smell. Scent is an interesting sense: it is fleeting and temporary. When something happens, it leaves some discernible visual mark in history, either literally or as an image in memory. Our sense of time is also tied to vision. We do not know that someone has arrived until they are physically at a place. Until they are *observed* to be at a place. Smelling someone allows you to anticipate someone coming. In a way, it is slightly ahead of reality. 
 
-Jean-Baptiste Grenouille is very good at smells. He was born in 18th-century France with a superhuman sense of smell and no scent of his own. In a place and time noted for its stink, he is marked as an outsider. 
+Jean-Baptiste Grenouille is very good at smells. He was born in 18th-century France with a superhuman sense of smell and no scent of his own. In a place and time noted for its **stink**, he is marked as an outsider. 
 
 ```ad-quote
 He succeeded in being considered totally uninteresting. People left him alone. And that was all he wanted.
