@@ -420,7 +420,7 @@
       "short-story",
       "fiction"
     ],
-    "rating": 2,
+    "rating": 1,
     "date_read": "2026-07-01"
   },
   {
@@ -436,7 +436,7 @@
       "science-fiction",
       "fiction"
     ],
-    "rating": 2,
+    "rating": 1.5,
     "date_read": null
   },
   {
@@ -452,7 +452,7 @@
       "fiction",
       "western"
     ],
-    "rating": 4.5,
+    "rating": 4,
     "date_read": null
   },
   {
