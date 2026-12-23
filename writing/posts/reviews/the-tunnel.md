@@ -30,7 +30,7 @@ He is a hypocrite: he also gets repulsed (literally, physically) by displays of 
 I do not mind telling you that there have been times after I observed a particular character trait that I could not eat for a day, or paint for a week.
 ```
 
-These conflicting attitudes - yearning to be with someone yet expressing repugnance at society - push and pull at each other throughout the novel. This moves along with his love and hatred of María. At times, his solitude is a power pose:
+These conflicting attitudes—yearning to be with someone yet expressing repugnance at society—push and pull at each other throughout the novel. This moves along with his love and hatred of María. At times, his solitude is a power pose:
 
 ```ad-quote
 I do not fear solitude; it is almost Olympian.
@@ -56,16 +56,16 @@ My heart lurched. But I needed details, I thrive on details, not generalities.
 'But how, *how*?' I was more and more agitated.
 ```
 
-Castel learns that María is married to a blind man. He sees her infidelity to her husband as a flaw in her character, and begins to suspect her of being unfaithful to him too, growing increasingly jealous of her cousin Hunter. He eventually gets invited along for a trip to Hunter's estancia, which turns out to be too much for him to handle. He walks out and writes María an incredibly cruel letter. 
+Castel learns that María is married to a blind man. He sees her infidelity to her husband as a flaw in her character. He begins to suspect her of being unfaithful to him too, growing increasingly jealous of her cousin Hunter. He eventually gets invited along for a trip to Hunter's estancia, which turns out to be too much for him to handle. He walks out and writes María an incredibly cruel letter. 
 
 
 ```ad-quote
 For an instant, the fear of destroying what little remained of our love and finding myself utterly alone made me hesitate.
 ```
 
-He feels bad, but it's too late and he has mailed the letter. 
+He feels bad, but it's too late; he has mailed the letter. 
 
-He oscillates between states of rage and want. Eventually, when it is clear that their relationship is unsalvagable, he kills her.
+He oscillates between states of rage and want. Eventually, when it is clear that their relationship is unsalvageable, he kills her.
 
 
 ## The tunnel
@@ -84,4 +84,4 @@ The hour of our meeting had come! As if the passages had ever joined; as if we h
 
 I really loved this book. 
 
-It wasn't cheap - there wasn't a redundant moral message behind it. It was just a study in Castel. We are never asked to like or forgive him, only to undertake the terrifying task of trying to understand him. 
+It wasn't cheap—there wasn't a redundant moral message behind it. It was just a study in Castel. We are never asked to like or forgive him, only to undertake the terrifying task of trying to understand him. 
