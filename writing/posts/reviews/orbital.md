@@ -1,7 +1,7 @@
 ---
-title: "Samantha Harvey thinks I am stupid and xenophobic"
-author: "Aya"
-type: "review"
+title: Am I stupid and xenophobic?
+author: Aya
+type: review
 book_key: orbital_samantha_harvey
 date: 2026-04-02
 ---
@@ -15,9 +15,12 @@ date: 2026-04-02
 
 I really did not like this book. I disliked this book so much that I left it on a train. 
 
-Orbital follows six astronauts aboard the International Space Station as they complete sixteen orbits of Earth in a single day. Harvey uses this circular and repetitive structure to meditate on humanity, our smallness, our sameness, the pale blue dot of it all. This is contrasted with the pettiness of man-made borders: Russian astronauts forbidden from sharing bathrooms with the Americans. The end product is a secular hymn: far enough away, our conflicts and divisions are irrelevant. It worries me that this is presented as profound. Yes, thank you, people from other countries are humans too, I understand.
+Orbital follows six astronauts aboard the International Space Station as they complete sixteen orbits of Earth in a single day. Harvey uses this circular and repetitive structure to meditate on humanity, our smallness, our sameness, the pale blue dot of it all. This is contrasted with the pettiness of man-made borders: Russian astronauts forbidden from sharing bathrooms with the Americans. 
+
+The end product is a secular hymn: far enough away, our conflicts and divisions are irrelevant. 
+That's also ... it. Yes, thank you; you're right, Ms Harvey. People from other countries are humans too.
 
 ```ad-quote
-He’s never sure if man’s lust for space is curiosity or ingratitude
+He’s never sure if man’s lust for space is curiosity or ingratitude.
 ```
 
