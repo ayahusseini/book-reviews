@@ -17,5 +17,7 @@ date: 2026-05-09
 ‘Oh, maybe,’ the Boy said, ‘maybe.’
 ```
 
-Brighton Rock follows the law of popular crime fiction: there should be a fast-paced and interesting story. This story is of Ida Arnold, who pursues the young gangster Pinkie Brown ("The Boy"). On another level, the novel is considered serious fiction. It explores themes of nature, existence and God. Characters are straightforward, but their philosophies are not. The most intriguing was Catholic Guilt. In particular, the contrast between the religious good and evil, with the secular right and wrong. 
+Brighton Rock follows the rules of popular crime fiction: it has a fast-paced, interesting story. Witchy Ida Arnold pursues the young gangster Pinkie Brown ("The Boy"). 
+
+Deeper, the novel is more *"serious"*. All the cartoonish good-guy-bad-guy types are just vessels for more complex philosophies. Pinkie and Ida are fundamentally misaligned, the former optimising for Catholic virtue,  and the latter for worldly good.  It's interesting ... a bit too moralist ... read it!
 
