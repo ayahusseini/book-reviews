@@ -43,7 +43,6 @@ Twenty-one years later Mishima committed seppuku in the same way after a failed 
 
 ## Bigger Ideas
 
-
 The book deals with themes of choice and desire. He feels condemned to this life but also feels as if he's put himself in this position. He blames his younger self for beginning this "dirty habit". There's a real openness to whether he ever had a choice at all: how much of our adult selves is just the residue of things we stumbled into as children? 
 
 It's also about a man entrapped by shame and by his own behaviour: should he accept himself, or fix himself? I've read other books that answer cleanly "just accept yourself," with the shame reframed as coming from a society we now see as regressive. Confessions of a Mask refuses that comfort. Many will find themselves quietly begging the narrator to just **please conform**: *just marry Sonoko! Please don't kill any men!*. It feels wrong and almost dangerous for a man drawn to this kind of violence not to suffer for it. So what is he to do?
