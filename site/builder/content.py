@@ -15,21 +15,21 @@ from builder.markdown import MarkdownPost, parse_markdown_with_frontmatter
 
 @dataclass
 class Author:
-    """A book author, as listed in book_seed.json."""
+    """An author listed for a book."""
 
     author_name: str
 
 
 @dataclass
 class Tag:
-    """A tag attached to a book, as listed in book_seed.json."""
+    """A tag attached to a book."""
 
     tag_name: str
 
 
 @dataclass
 class Book:
-    """A book, joining its book_seed.json entry with its review file."""
+    """Book metadata combined with its optional review."""
 
     book_id: str
     book_title: str
@@ -51,7 +51,7 @@ class Book:
 
 @dataclass
 class Poem:
-    """A poem, parsed from a single markdown file."""
+    """A poem loaded from a Markdown post."""
 
     poem_id: str
     poem_title: str
@@ -61,7 +61,7 @@ class Poem:
 
 
 def slugify(text: str) -> str:
-    """Lowercase, strip accents, and collapse everything else to '_'."""
+    """Convert text to lowercase ASCII words joined by underscores."""
     text = unicodedata.normalize("NFKD", text)
     text = text.encode("ascii", "ignore").decode("ascii")
     text = text.lower()
@@ -106,7 +106,7 @@ def load_reviews(reviews_dir: Path) -> dict[str, MarkdownPost]:
 
 
 def build_book(entry: dict, review: MarkdownPost | None) -> Book:
-    """Build a Book from one book_seed.json entry and its matching review."""
+    """Combine a seed entry with its optional review."""
     title = entry.get("title")
     if not title:
         raise ValueError(f"Seed entry missing required 'title': {entry}")
@@ -171,12 +171,7 @@ def build_poem(post: MarkdownPost) -> Poem:
 
 
 def load_poems(poems_dir: Path) -> list[Poem]:
-    """Load all poems from poems_dir, one per markdown file.
-
-    Each poem's id is generated from its title and author, so two poem
-    files that resolve to the same title/author raise an error instead
-    of one silently overwriting the other.
-    """
+    """Load Markdown poems, rejecting duplicate title-and-author IDs."""
     if not poems_dir.exists():
         return []
     poems: list[Poem] = []

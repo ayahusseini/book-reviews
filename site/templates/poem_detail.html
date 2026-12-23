@@ -1,4 +1,8 @@
 {% extends "base.html" %}
+{#
+  Inputs: poem; poem_html (rendered body); comments_html (rendered notes or None);
+  has_math (whether the poem uses math).
+#}
 {% block header %}
   <h2>{{ poem.poem_title }}</h2>
 {% endblock %}

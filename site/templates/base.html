@@ -1,3 +1,7 @@
+{#
+  Inputs: BOOKS_URL, ABOUT_URL, POEMS_URL, random_quote; optional has_math.
+  Child templates fill sidebar_left, header, main_content, and scripts.
+#}
 <!doctype html>
 <html lang="en">
     <head>
@@ -12,7 +16,6 @@
             <link rel="stylesheet"
                   href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
         {% endif %}
-    <!--CSS stylesheet-->
         <link rel="stylesheet"
               href="/static/style/style.css">
     </head>
@@ -20,7 +23,7 @@
 
         <div class="page-shell">
 
-    <!-- LEFT SIDEBAR -->
+    <!-- Sidebar -->
             <aside class="site-sidebar-left">
 
                 {% if random_quote %}
@@ -29,12 +32,8 @@
                             <img src="/static/img/randomise_pixel.svg" alt="" class="randomise-icon pixel-art">
                             <span class="randomise-label">randomise</span>
                         </button>
-                        <blockquote class="quote-text" id="quote-content">
-                            {{ random_quote_html | safe }}
-                        </blockquote>
-                        <div class="sidebar-quote-source quote-widget__source" id="quote-source">
-                            {{ random_quote_source | safe }}
-                        </div>
+                        <blockquote class="quote-text" id="quote-content"></blockquote>
+                        <div class="sidebar-quote-source quote-widget__source" id="quote-source"></div>
                     </div>
                 {% endif %}
 
@@ -42,7 +41,7 @@
 
             </aside>
 
-    <!-- MAIN CONTENT -->
+    <!-- Main content -->
             <div class="site-wrapper">
 
                 <nav>
@@ -59,7 +58,7 @@
                     </div>
                 </nav>
 
-        <!-- Mobile quote slot: shown only on small screens -->
+        <!-- Mobile quote widget -->
                 {% if random_quote %}
                     <div class="quote-widget-mobile-slot">
                         <div class="quote-widget quote-widget--mobile sidebar-widget--quote">
@@ -67,12 +66,8 @@
                                 <img src="/static/img/randomise_pixel.svg" alt="" class="randomise-icon-mobile pixel-art">
                                 <span class="randomise-label">randomise</span>
                             </button>
-                            <blockquote class="quote-text" id="quote-content-mobile">
-                                {{ random_quote_html | safe }}
-                            </blockquote>
-                            <div class="sidebar-quote-source quote-widget__source" id="quote-source-mobile">
-                                {{ random_quote_source | safe }}
-                            </div>
+                            <blockquote class="quote-text" id="quote-content-mobile"></blockquote>
+                            <div class="sidebar-quote-source quote-widget__source" id="quote-source-mobile"></div>
                         </div>
                     </div>
                 {% endif %}

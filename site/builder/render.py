@@ -24,7 +24,7 @@ _MATH_DELIMITER_RE = re.compile(r"(?<!\\)(\${1,2}).+?(?<!\\)\1", re.DOTALL)
 
 
 def collect_quotes(books: list[Book]) -> list[dict]:
-    """Return [{quote_html, book_title, book_url}] for every book's quotes."""
+    """Render each quote with its book title and URL."""
     quotes = []
     for book in books:
         for quote in book.quotes:
@@ -41,7 +41,7 @@ def collect_quotes(books: list[Book]) -> list[dict]:
 
 
 def create_environment(templates_dir: Path, quotes: list[dict]) -> Environment:
-    """Create a standalone Jinja2 Environment for rendering templates."""
+    """Create the Jinja environment and shared template globals."""
     env = Environment(
         loader=FileSystemLoader(str(templates_dir)),
         autoescape=select_autoescape(["html"]),
@@ -50,8 +50,6 @@ def create_environment(templates_dir: Path, quotes: list[dict]) -> Environment:
     env.globals["POEMS_URL"] = POEMS_URL
     env.globals["ABOUT_URL"] = ABOUT_URL
     env.globals["random_quote"] = bool(quotes)
-    env.globals["random_quote_html"] = ""
-    env.globals["random_quote_source"] = ""
     return env
 
 
@@ -72,7 +70,7 @@ def copy_static_assets(static_dir: Path, output_dir: Path) -> None:
 
 
 def find_books_with_reviews(books: list[Book]) -> set[str]:
-    """Return book_ids that have a review."""
+    """Return IDs for books with review content."""
     return {b.book_id for b in books if b.review_markdown}
 
 
@@ -85,7 +83,7 @@ def _as_date(value: datetime | None) -> date | None:
 
 
 def book_new_date(book: Book) -> date | None:
-    """Get the latest of the book_date_read and the review_created_at."""
+    """Return the later of a book's read and review dates."""
     candidates = [
         d
         for d in (book.book_date_read, _as_date(book.review_created_at))
@@ -95,14 +93,14 @@ def book_new_date(book: Book) -> date | None:
 
 
 def _is_within(as_of: date | None, today: date, days: int) -> bool:
-    """Whether as_of falls within the last `days` days of today."""
+    """Return whether a date falls within the last `days` days."""
     return as_of is not None and (today - as_of).days <= days
 
 
 def find_recently_reviewed_book_ids(
     books: list[Book], today: date
 ) -> set[str]:
-    """Return book_ids that are "new" as of today (see book_new_date)."""
+    """Return book IDs considered new on `today`."""
     return {
         b.book_id
         for b in books
@@ -120,10 +118,7 @@ def find_recently_created_poem_ids(poems: list[Poem], today: date) -> set[str]:
 
 
 def _book_recency_sort_key(book: Book) -> tuple[int, int, str]:
-    """Sort key for sort_books_by_recency: most-recently-read first.
-
-    Books with no read date sort last, then alphabetically by title.
-    """
+    """Sort newest read dates first, then titles; put undated books last."""
     read_date = book.book_date_read
     if read_date is None:
         return (1, 0, book.book_title.lower())
@@ -131,14 +126,14 @@ def _book_recency_sort_key(book: Book) -> tuple[int, int, str]:
 
 
 def sort_books_by_recency(books: list[Book]) -> list[Book]:
-    """Sort books by the read_date, most-recently-read first."""
+    """Sort books by read date, newest first."""
     return sorted(books, key=_book_recency_sort_key)
 
 
 def split_books_by_year(
     books: list[Book], first_year: int
 ) -> tuple[list[tuple[int, list[Book]]], list[Book]]:
-    """Split books into year groups and a previous/unread group."""
+    """Group books by year, separating older and unread books."""
     by_year: dict[int, list[Book]] = {}
     previous = [
         b

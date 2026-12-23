@@ -1,5 +1,9 @@
 {% extends "base.html" %}
-{% from "_macros.html" import star_rating, book_item %}
+{% from "_macros.html" import book_item %}
+{#
+  Inputs: books_by_year ((year, books) groups), books_previous;
+  has_posts and new_book_ids (sets of book IDs).
+#}
 
 {% block header %}
   <h2>Books</h2>

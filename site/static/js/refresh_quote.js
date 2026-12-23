@@ -1,9 +1,6 @@
 /**
- * Random quote widget — fetches all quotes once from /quotes.json and
- * picks one at random, both on page load and on refresh-button click.
- *
- * Each entry in quotes.json is shaped:
- *   { quote_html: "<p>...</p>", book_title: "...", book_url: "/books/.../" }
+ * Load quotes once and choose one for the page or on refresh.
+ * Each entry has quote_html, book_title, and book_url fields.
  */
 
 let cachedQuotes = null;

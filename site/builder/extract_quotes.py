@@ -1,11 +1,11 @@
-"""Logic to handle quote-extraction from a markdown body"""
+"""Extract ad-quote blocks from Markdown."""
 
 import hashlib
 import re
 
 from dataclasses import dataclass
 
-# non-greedy match of ```ad-quote ... ``` blocks
+# Match fenced ad-quote blocks without crossing the closing fence.
 AD_QUOTE_RE = re.compile(
     r"```ad-quote[ \t]*\n(.*?)```",
     re.DOTALL,
@@ -18,9 +18,7 @@ class ExtractedQuote:
 
     @staticmethod
     def quote_hash(text: str) -> str:
-        """Return an 8-char hex hash of the first min(100, len)
-        chars of text.
-        """
+        """Return an 8-character SHA-1 prefix for the first 100 characters."""
         sample = text[: min(100, len(text))]
         return hashlib.sha1(sample.encode("utf-8")).hexdigest()[:8]
 
@@ -39,25 +37,18 @@ def extract_ad_quotes(body: str) -> list[ExtractedQuote]:
 
 
 def preserve_newlines_as_hard_breaks(text: str) -> str:
-    """Turn single newlines into Markdown hard breaks; keep blank lines.
-
-    Markdown collapses single newlines inside a paragraph to soft breaks
-    (which browsers then collapse to spaces). Two trailing spaces make a
-    hard ``<br>``. Blank lines still become separate paragraphs.
-    """
+    """Convert single newlines to hard breaks while keeping paragraphs."""
     paragraphs = re.split(r"\n\s*\n+", text.strip())
     return "\n\n".join("  \n".join(p.splitlines()) for p in paragraphs)
 
 
 def _prefix_blockquote_line(line: str) -> str:
-    """Prefix one line of Markdown with blockquote ``>`` syntax."""
+    """Format a line as Markdown blockquote syntax."""
     return f"> {line}" if line else ">"
 
 
 def re_match_to_blockquote(m: re.Match) -> str:
-    """
-    Replace an ad-quote block with an isolated Markdown blockquote.
-    """
+    """Convert a matched ad-quote fence to a Markdown blockquote."""
     text = preserve_newlines_as_hard_breaks(m.group(1))
     blockquote = "\n".join(
         _prefix_blockquote_line(line) for line in text.splitlines()

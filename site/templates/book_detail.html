@@ -1,5 +1,9 @@
 {% extends "base.html" %}
-{% from "_macros.html" import star_rating, book_item %}
+{% from "_macros.html" import star_rating %}
+{#
+  Inputs: book; review_html (sanitized review markup or None);
+  has_math (whether the review uses math).
+#}
 
 {% block sidebar_left %}
 
@@ -17,7 +21,7 @@
     <p><strong>Published:</strong> {{ book.book_publication_year or 'Unknown' }}</p>
     <p><strong>Pages:</strong> {{ book.book_page_count or 'Unknown' }}</p>
     {% if book.book_rating %}
-      <p><strong>Rating:</strong> {{ star_rating(book.book_rating, uid=book.book_id) }}</p>
+      <p><strong>Rating:</strong> {{ star_rating(book.book_rating) }}</p>
     {% endif %}
   </div>
 
@@ -56,7 +60,7 @@
     <h3 class="post-title">
       Review
       {% if book.book_rating %}
-        {{ star_rating(book.book_rating, uid=book.book_id) }}
+        {{ star_rating(book.book_rating) }}
       {% endif %}
     </h3>
     {% if book.review_created_at %}

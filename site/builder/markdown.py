@@ -178,8 +178,7 @@ def _expand_wikilinks(text: str) -> str:
 
 
 def render_markdown_to_safe_html(text: str) -> str:
-    """Render markdown to sanitised HTML,
-    stripping unsafe tags and attributes."""
+    """Render Markdown as sanitized HTML."""
     text = _expand_wikilinks(text)
     html = markdown.markdown(
         text,

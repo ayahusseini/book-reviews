@@ -31,19 +31,19 @@ DEFAULT_OUTPUT_DIR = SITE_ROOT / "dist"
 
 
 def clear_output_dir(output_dir: Path) -> None:
-    """Remove any previous build output and recreate the directory."""
+    """Clear and recreate the build output directory."""
     if output_dir.exists():
         shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True)
 
 
 def write_redirects_file(output_dir: Path) -> None:
-    """Write _redirects file for the / -> /books/ redirect."""
+    """Redirect the site root to /books/."""
     (output_dir / "_redirects").write_text("/ /books/ 301\n", encoding="utf-8")
 
 
 def write_quotes_json(output_dir: Path, quotes: list[dict]) -> None:
-    """Write quotes to quotes.json for client-side use."""
+    """Write quote data to quotes.json for the browser."""
     (output_dir / "quotes.json").write_text(
         json.dumps(quotes, indent=2), encoding="utf-8"
     )

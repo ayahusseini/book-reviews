@@ -60,6 +60,19 @@ book_reviews/
     └── testing/                   ← pytest test suite
 ```
 
+## Templates and pages
+
+Templates use Jinja2. Page templates extend `base.html` and fill its `header`
+and `main_content` blocks; `sidebar_left` and `scripts` are optional. Shared
+URLs and quote settings come from `create_environment`. Each template documents
+its expected inputs in a short Jinja comment. Reusable macros live in
+`_macros.html` and `_heatmap.html`.
+
+To add a page, create a template that extends `base.html`, add a renderer in
+`site/builder/render.py` that passes the template inputs, then call it from
+`site/build.py` and write the result with `write_page`. Add a focused test in
+`site/testing/`.
+
 ---
 
 ## Adding books
