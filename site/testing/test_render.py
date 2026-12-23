@@ -222,6 +222,18 @@ class TestRenderPages:
         assert "Orbital" in html
         assert "Samantha Harvey" in html
         assert "<strong>Loved it.</strong>" in html
+        assert "katex.min.js" not in html
+
+    def test_book_detail_loads_katex_when_review_has_math(self):
+        book = make_book(
+            book_id="orbital", review_markdown="An equation: $x + y$."
+        )
+        env = create_environment(TEMPLATES_DIR, quotes=[])
+
+        html = render_book_detail_page(env, book)
+
+        assert "katex.min.js" in html
+        assert "katex.min.css" in html
 
     def test_render_poem_list_page_links_to_poem(self):
         poem = Poem(
@@ -249,6 +261,20 @@ class TestRenderPages:
 
         assert "The poem." in html
         assert "A note about it." in html
+        assert "katex.min.js" not in html
+
+    def test_poem_detail_loads_katex_when_poem_has_math(self):
+        poem = Poem(
+            poem_id="p",
+            poem_title="P",
+            poem_author="A",
+            poem_body_markdown="An equation: $x + y$",
+        )
+        env = create_environment(TEMPLATES_DIR, quotes=[])
+
+        html = render_poem_detail_page(env, poem)
+
+        assert "katex.min.js" in html
 
     def test_render_about_page_includes_heatmap_grid(self):
         env = create_environment(TEMPLATES_DIR, quotes=[])

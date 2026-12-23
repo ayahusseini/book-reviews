@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -18,6 +19,8 @@ NEW_POST_DAYS = 30
 BOOKS_URL = "/books/"
 POEMS_URL = "/poems/"
 ABOUT_URL = "/about/"
+
+_MATH_DELIMITER_RE = re.compile(r"(?<!\\)(\${1,2}).+?(?<!\\)\1", re.DOTALL)
 
 
 def collect_quotes(books: list[Book]) -> list[dict]:
@@ -174,7 +177,14 @@ def render_book_detail_page(env: Environment, book: Book) -> str:
         else None
     )
     template = env.get_template("book_detail.html")
-    return template.render(book=book, review_html=review_html)
+    return template.render(
+        book=book,
+        review_html=review_html,
+        has_math=bool(
+            book.review_markdown
+            and _MATH_DELIMITER_RE.search(book.review_markdown)
+        ),
+    )
 
 
 def _poem_recency_sort_key(poem: Poem) -> datetime:
@@ -204,7 +214,10 @@ def render_poem_detail_page(env: Environment, poem: Poem) -> str:
     )
     template = env.get_template("poem_detail.html")
     return template.render(
-        poem=poem, poem_html=poem_html, comments_html=comments_html
+        poem=poem,
+        poem_html=poem_html,
+        comments_html=comments_html,
+        has_math=bool(_MATH_DELIMITER_RE.search(poem.poem_body_markdown)),
     )
 
 
