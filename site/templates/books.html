@@ -3,21 +3,21 @@
 
 {% block header %}
   <h2>Books</h2>
-  <p><img src="/static/img/seedling_pixel.svg" alt="" class="seedling-icon pixel-art" style="width:18px;height:18px;"> posts have been recently added.</p>
-  <p><img src="/static/img/pumpkin_pixel.svg" alt="" class="seedling-icon pixel-art" style="width:18px;height:18px;"> books are Halloween reads.</p>
+  <p><img src="/static/img/seedling_pixel.svg" alt="" class="seedling-icon pixel-art" style="width:18px;height:18px;"> have been recently added.</p>
+  <p><img src="/static/img/pumpkin_pixel.svg" alt="" class="seedling-icon pixel-art" style="width:18px;height:18px;"> are Halloween reads.</p>
 
 {% endblock %}
 
 {% block main_content %}
 
-  {% if books_current_year %}
-    <h3>{{ current_year }}</h3>
+  {% for year, year_books in books_by_year %}
+    <h3>{{ year }} ({{ year_books|length }} books)</h3>
     <ul class="book-list">
-      {% for book in books_current_year %}
+      {% for book in year_books %}
         {{ book_item(book, has_posts, new_book_ids) }}
       {% endfor %}
     </ul>
-  {% endif %}
+  {% endfor %}
 
   {% if books_previous %}
     <h3>Previously Read</h3>

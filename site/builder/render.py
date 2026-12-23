@@ -133,30 +133,34 @@ def sort_books_by_recency(books: list[Book]) -> list[Book]:
 
 
 def split_books_by_year(
-    books: list[Book], year: int
-) -> tuple[list[Book], list[Book]]:
-    """Split books into (read this year, read previously/unread)."""
-    this_year = [
-        b for b in books if b.book_date_read and b.book_date_read.year == year
-    ]
+    books: list[Book], first_year: int
+) -> tuple[list[tuple[int, list[Book]]], list[Book]]:
+    """Split books into year groups and a previous/unread group."""
+    by_year: dict[int, list[Book]] = {}
     previous = [
         b
         for b in books
-        if not (b.book_date_read and b.book_date_read.year == year)
+        if not b.book_date_read or b.book_date_read.year < first_year
     ]
-    return sort_books_by_recency(this_year), sort_books_by_recency(previous)
+    for book in books:
+        if book.book_date_read and book.book_date_read.year >= first_year:
+            by_year.setdefault(book.book_date_read.year, []).append(book)
+    year_groups = [
+        (year, sort_books_by_recency(year_books))
+        for year, year_books in sorted(by_year.items(), reverse=True)
+    ]
+    return year_groups, sort_books_by_recency(previous)
 
 
 def render_book_list_page(
     env: Environment, books: list[Book], today: date
 ) -> str:
     """Render the /books/ list page."""
-    books_this_year, books_previous = split_books_by_year(books, today.year)
+    books_by_year, books_previous = split_books_by_year(books, first_year=2026)
     template = env.get_template("books.html")
     return template.render(
-        books_current_year=books_this_year,
+        books_by_year=books_by_year,
         books_previous=books_previous,
-        current_year=today.year,
         has_posts=find_books_with_reviews(books),
         new_book_ids=find_recently_reviewed_book_ids(books, today),
     )

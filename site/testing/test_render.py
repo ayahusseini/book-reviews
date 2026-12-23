@@ -41,14 +41,15 @@ def make_book(**overrides) -> Book:
 class TestSplitBooksByYear:
     def test_splits_by_date_read_year(self):
         this_year = make_book(book_id="a", book_date_read=date(2026, 1, 1))
+        next_year = make_book(book_id="d", book_date_read=date(2027, 1, 1))
         last_year = make_book(book_id="b", book_date_read=date(2025, 1, 1))
         unread = make_book(book_id="c", book_date_read=None)
 
-        current, previous = split_books_by_year(
-            [this_year, last_year, unread], year=2026
+        year_groups, previous = split_books_by_year(
+            [this_year, next_year, last_year, unread], first_year=2026
         )
 
-        assert current == [this_year]
+        assert year_groups == [(2027, [next_year]), (2026, [this_year])]
         assert {b.book_id for b in previous} == {"b", "c"}
 
 
@@ -185,7 +186,26 @@ class TestRenderPages:
 
         assert "Orbital" in html
         assert '/books/orbital/"' in html
-        assert "<h3>2026</h3>" in html
+        assert "<h3>2026 (1)</h3>" in html
+
+    def test_book_list_groups_and_counts_books_by_year(self):
+        books = [
+            make_book(
+                book_id="a", book_title="A", book_date_read=date(2026, 1, 1)
+            ),
+            make_book(
+                book_id="b", book_title="B", book_date_read=date(2026, 2, 1)
+            ),
+            make_book(
+                book_id="c", book_title="C", book_date_read=date(2027, 1, 1)
+            ),
+        ]
+        env = create_environment(TEMPLATES_DIR, quotes=[])
+
+        html = render_book_list_page(env, books, today=date(2027, 6, 1))
+
+        assert "<h3>2027 (1)</h3>" in html
+        assert "<h3>2026 (2)</h3>" in html
 
     def test_render_book_detail_page_renders_review_markdown(self):
         book = make_book(

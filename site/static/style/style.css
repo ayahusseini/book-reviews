@@ -816,12 +816,6 @@ p code {
         display: none;
     }
 
-    /* Coffee button: completely hidden on mobile (sidebar is hidden, belt-and-braces) */
-    .sidebar-coffee,
-    .coffee-btn {
-        display: none !important;
-    }
-
     /* Reflow sidebar meta inline since sidebar is hidden */
     .sidebar-meta {
         display: flex;
@@ -874,48 +868,6 @@ p code {
     position: relative;
     top: -1px;
     margin-left: 0.15rem;
-}
-
-/* ----------------------------------------------------------------
-   BUY ME A COFFEE
-   ---------------------------------------------------------------- */
-
-.coffee-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.55rem 0.75rem;
-    border: 2px solid #7d4e2e;
-    background: #1c0d06;
-    color: #c8956c;
-    font-family: var(--display-font);
-    font-size: 0.72rem;
-    font-weight: normal;
-    letter-spacing: 0.06em;
-    text-decoration: none;
-    cursor: pointer;
-    transition: border-color 0.15s, color 0.15s, background 0.15s;
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: 0.25rem;
-}
-
-.coffee-btn:hover {
-    border-color: #b87333;
-    color: #d4a574;
-    background: #251008;
-}
-
-.coffee-btn__icon {
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
-}
-
-.coffee-btn__text {
-    line-height: 1.3;
 }
 
 /* ----------------------------------------------------------------
@@ -1011,16 +963,6 @@ p code {
     width: auto;
     flex-shrink: 0;
 }
-
-/* ----------------------------------------------------------------
-   SIDEBAR COFFEE WRAPPER
-   ---------------------------------------------------------------- */
-
-.sidebar-coffee {
-    border-top: 2px solid var(--border);
-    padding-top: 0.75rem;
-}
-
 
 /* ================================================================
    POST HEATMAP WIDGET
